@@ -1,0 +1,59 @@
+/* Container */
+.starability-slot {
+  display: inline-block;
+  border: none;
+  font-size: 2rem; /* star size */
+  direction: rtl; /* makes the hover effect go left-to-right */
+}
+
+.starability-slot input {
+  display: none; /* hide radio buttons */
+}
+
+.starability-slot label {
+  cursor: pointer;
+  color: #ccc; /* default grey */
+  font-size: 2rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Show star symbol using ::before */
+.starability-slot label::before {
+  content: "★"; /* filled star */
+}
+
+/* Hover effect */
+.starability-slot label:hover,
+.starability-slot label:hover ~ label {
+  color: #ffd700; /* gold */
+  transform: scale(1.2);
+}
+
+/* Checked stars */
+.starability-slot input:checked ~ label {
+  color: #ffd700;
+}
+
+/* Animate selected star */
+.starability-slot input:checked + label {
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* Show result text nicely */
+.starability-result {
+  font-size: 1rem;
+  margin:0px;
+  font-weight: bold;
+  color: #444;
+}
+
+.starability-result[data-rating="1"]::before { content: "★☆☆☆☆"; color: #e74c3c; }
+.starability-result[data-rating="2"]::before { content: "★★☆☆☆"; color: #e67e22; }
+.starability-result[data-rating="3"]::before { content: "★★★☆☆"; color: #f1c40f; }
+.starability-result[data-rating="4"]::before { content: "★★★★☆"; color: #2ecc71; }
+.starability-result[data-rating="5"]::before { content: "★★★★★"; color: #27ae60; }

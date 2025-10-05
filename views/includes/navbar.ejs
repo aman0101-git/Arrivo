@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-sm bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/listings">
+      <i class="fa-solid fa-compass-drafting" id="arrivo-logo"></i>
+      <span id="arrivo">arrivo</span>
+    </a>
+    <form class="d-flex offset-4" role="search">
+      <input id="searchInput" class="search-input form-control me-2" type="search" placeholder="Search Destination" aria-label="Search"/>
+      <button class="search-button btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav ms-auto">
+        <a id="host" class="nav-link" href="/listings/new">Become a host</a>
+        <% if(!currUser){ %>
+        <a class="nav-link auth" href="/signup">Sign up</a>
+        <a class="nav-link auth" href="/login">Log in</a>
+        <% } %>
+        <% if(currUser){ %>
+        <a class="nav-link auth" href="/logout">Log out</a>       
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

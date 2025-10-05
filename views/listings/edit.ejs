@@ -1,0 +1,42 @@
+
+<% layout("/layouts/boilerplate.ejs") -%>
+<body class="new">
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+        <div class="newedit-form mx-auto">
+            <h2 class="newedit-h1 text-center mb-4">Edit Property Details</h2><hr>
+            <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" class="needs-validation" novalidate enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label"><b>Title</b></label>
+                    <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control newedit-input w-100" required/>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label"><b>Description</b></label>
+                    <textarea rows="5" name="listing[description]" class="form-control newedit-input w-100" required><%= listing.description %></textarea>
+                </div>
+                <div class="mb-3">  
+                    <span class="form-label"><b>Original Image:</b></span><br> 
+                    <img src="<%= originalImageUrl %>" style="width:200px;height:200px;object-fit:cover;border-radius:8px;"/>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label"><b>Upload New Image</b></label>    
+                    <input name="listing[image]" value="<%= listing.image.url %>" type="file" class="form-control newedit-input w-100"/>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-6">
+                        <label for="price" class="form-label"><b>Price</b></label>
+                        <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control newedit-input w-100" required min="0"/>
+                    </div>
+                    <div class="mb-3 col-6">
+                        <label for="city" class="form-label"><b>City</b></label>
+                        <input name="listing[city]" value="<%= listing.city %>" type="text" class="form-control newedit-input w-100" required/>
+                    </div>   
+                </div>
+                <div class="mb-3">
+                    <label for="state" class="form-label"><b>State</b></label>
+                    <input name="listing[state]" value="<%= listing.state %>" type="text" class="form-control newedit-input w-100" required/>
+                </div>
+                <button class="btn btn-dark add-btn w-100 mt-2" type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</body>

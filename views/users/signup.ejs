@@ -1,0 +1,28 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+<div class="signup-bg">
+    <div class="signup-card">
+        <h2 class="signup-title">Welcome to Arrivo</h2>
+        <form action="/signup" method="POST" class="needs-validation" novalidate>
+            <div class="row">
+                <div class="mb-3 col-6">
+                    <label for="firstname" class="form-label">First Name</label>
+                    <input name="firstname" id="firstname" type="text" class="form-control" required placeholder="first name" />
+                </div>
+                <div class="mb-3 col-6">
+                    <label for="lastname" class="form-label">Last Name</label>
+                    <input name="lastname" id="lastname" type="text" class="form-control" required placeholder="last name" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input name="email" id="email" type="text" class="form-control" required placeholder="e.g., name@gmail.com" />
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input name="password" id="password" type="password" class="form-control" required placeholder="Set a password" />
+            </div>
+            <button class="btn btn-signup" type="submit">Sign up</button>
+        </form>
+        <a href="/login">Already have an account? Log in</a>
+    </div>
+</div>

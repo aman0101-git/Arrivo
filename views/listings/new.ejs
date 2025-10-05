@@ -1,0 +1,56 @@
+
+<% layout("/layouts/boilerplate.ejs") -%>
+<body class="new">
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+        <div class="newedit-form mx-auto">
+            <h2 class="newedit-h1 text-center mb-4">Post Your Space <i class="fa-solid fa-house-chimney"></i></h2><hr>
+            <form method="POST" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label"><b>Title</b></label>
+                    <input name="listing[title]" placeholder="Add Title" type="text" class="form-control newedit-input w-100" required/>
+                    <div class="invalid-feedback">
+                        e.g., Platinum Pavilion Inn
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label"><b>Description</b></label>
+                    <textarea rows="5" name="listing[description]" placeholder="Add Description" class="form-control newedit-input w-100" required></textarea>
+                    <div class="invalid-feedback">
+                        e.g., Minimalist wooden cabin surrounded by pine forests and peaceful lakes.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label"><b>Image</b></label>
+                    <input name="listing[image]" type="file" class="form-control newedit-input w-100" required/>
+                    <div class="invalid-feedback">
+                        Please upload an image.
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-6">
+                        <label for="price" class="form-label"><b>Price</b></label>
+                        <input name="listing[price]" placeholder="Add Price" type="number" class="form-control newedit-input w-100" required/>
+                        <div class="invalid-feedback">
+                            e.g., 3200
+                        </div>
+                    </div>
+                    <div class="mb-4 col-6">
+                        <label for="city" class="form-label"><b>City</b></label>
+                        <input name="listing[city]" placeholder="Add City" type="text" class="form-control newedit-input w-100" required/>
+                        <div class="invalid-feedback">
+                            e.g., Mumbai
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="state" class="form-label"><b>State</b></label>
+                    <input name="listing[state]" placeholder="Add State" type="text" class="form-control newedit-input w-100" required/>
+                    <div class="invalid-feedback">
+                        e.g., Maharashtra
+                    </div>
+                </div>
+                <button class="btn btn-dark add-btn w-100 mt-2" type="submit">Add</button>
+            </form>
+        </div>
+    </div>
+</body>
