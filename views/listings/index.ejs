@@ -4,8 +4,16 @@
         <h2>Your Perfect Stay Starts Here</h2>
         <p>Discover beautiful places, luxury stays, and unique experiences across India.</p>
     </div>
+    <% if (typeof city !== 'undefined' && city.trim() !== '') { %>
+      <h4 class="mt-3 mb-3">Showing results for "<%= city %>"</h4>
+    <% } %>
     <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-2 ">
-        <%for(let listing of allListings){%>          
+        <% if (allListings.length === 0) { %>
+          <div class="col-12 text-center mt-4">
+            <h5>No listings found for "<%= city %>".</h5>
+          </div>
+        <% } %>
+        <% for(let listing of allListings){ %>          
             <div class="card col listing-card" style="width: 20rem;">
                 <a class="listing-link" href="/listings/<%=listing._id%>">
                 <img src="<%= listing.image.url %>" class="card-img-top" alt="listingimage" style="height: 15rem;">

@@ -65,5 +65,17 @@
                 </div>
             <% } %>
         </div>
+                <!-- Map Section -->
+                <% if (listing.location && listing.location.lat && listing.location.lng) { %>
+                    <div class="mb-4">
+                        <h5>Where You'll Be</h5>
+                        <div id="map" data-lat="<%= listing.location.lat %>" data-lng="<%= listing.location.lng %>" style="height: 350px; border-radius: 12px; margin-bottom: 1.5rem;"></div>
+                    </div>
+                <% } else { %>
+                    <div class="mb-4">
+                        <h4>Location Map</h4>
+                        <div style="height: 50px; color: #d1495b;">Location not available for this listing.</div>
+                    </div>
+                <% } %>
     </div>
 </body>

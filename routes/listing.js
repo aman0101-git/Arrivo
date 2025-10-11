@@ -8,7 +8,7 @@ const {storage}= require("../cloudConfig.js");
 const upload= multer({storage});
 
 router.route("/")
-.get(wrapAsync(listingController.index))//index
+.get(wrapAsync(listingController.index))//index (now supports search)
 .post(isLoggedIn,  upload.single("listing[image]"), validateListing,
     wrapAsync(listingController.createListing));//create
  

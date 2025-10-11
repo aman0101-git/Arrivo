@@ -15,6 +15,10 @@ const listingSchema= new Schema({
     price: Number,
     city: String,
     state: String,
+    location: {
+        lat: Number,
+        lng: Number
+    },
     reviews: [
         {
         type: mongoose.Schema.Types.ObjectId,

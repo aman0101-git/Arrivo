@@ -2,8 +2,13 @@ const Listing= require("../models/listing.js");
 const {listingSchema}= require("../schema.js");
 
 module.exports.index= async (req,res)=>{
-   const allListings= await Listing.find({});
-   res.render("listings/index.ejs",{allListings});
+   let { city } = req.query;
+   let filter = {};
+   if (city && city.trim() !== "") {
+       filter.city = { $regex: new RegExp(city, "i") };
+   }
+   const allListings = await Listing.find(filter);
+   res.render("listings/index.ejs", { allListings, city });
 };
 
 module.exports.renderNewForm= async (req, res)=>{
@@ -32,6 +37,26 @@ module.exports.createListing= async (req,res,next)=>{
         filename = "default.jpg";
     }
     req.body.listing.image = { url, filename };
+    // Geocode city/state to get lat/lng
+    let lat = null, lng = null;
+    try {
+        const city = req.body.listing.city;
+        const state = req.body.listing.state;
+        if (city && state) {
+            const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
+            const query = encodeURIComponent(`${city}, ${state}, India`);
+            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${query}`;
+            const geoRes = await fetch(geoUrl, { headers: { 'User-Agent': 'arrivo-app/1.0' } });
+            const geoData = await geoRes.json();
+            if (geoData && geoData.length > 0) {
+                lat = parseFloat(geoData[0].lat);
+                lng = parseFloat(geoData[0].lon);
+            }
+        }
+    } catch (err) {
+        console.log('Geocoding error:', err);
+    }
+    req.body.listing.location = { lat, lng };
     const newListing = new Listing(req.body.listing);
     newListing.owner = req.user._id;
     await newListing.save();
