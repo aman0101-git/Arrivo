@@ -66,26 +66,26 @@ a.navbar-brand {
     align-items: center;
     gap: 2px;
 }
-.nav-link{
-    color:#222222 !important; /* Important to override from bootstrap styling */
-}
 #host{
     background-color:#d1495b !important;
     color:white !important;
     border-radius:30px !important;
-    margin-right:10px !important;
+    margin:2px 5px 2px 5px !important;
     padding: 8px 15px !important;
 }
 #host:hover{
     opacity: 0.9;
 }
-.auth{
+.nav-link{
+    background-color:#C5C7BC !important;
+    color:#000 !important;
+    font-weight: 400 !important;
     border-radius:30px !important;
     padding: 8px 10px !important;
+    margin:2px 5px 2px 5px !important;
 }
-.auth:hover{
-    background-color:#eff1f3 !important;
-    border-radius:20px !important;
+.nav-link:hover{
+    background-color:#DEDED1 !important;
 }
     
 /* FOOTER */
@@ -360,4 +360,87 @@ div .card-body{
     background: #fff;
     padding: 1rem;
     margin-bottom: 1.2rem;
+}
+
+/* Mobile Mode */
+/* ====== Responsive Listings Page ====== */
+
+.home-hero {
+  background: linear-gradient(90deg, #ffffff 0%, #f1f3f4 100%);
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.listing-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.listing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.listing-img {
+  height: 15rem;
+  object-fit: cover;
+}
+
+.card-body p {
+  color: #343a40;
+  font-size: 1rem;
+}
+
+/* ====== MOBILE RESPONSIVENESS ====== */
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 2rem 1rem;
+  }
+
+  .home-hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .home-hero p {
+    font-size: 1rem;
+  }
+
+  .listing-img {
+    height: 12rem;
+  }
+
+  .listing-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+}
+
+/* ====== EXTRA SMALL DEVICES ====== */
+@media (max-width: 480px) {
+  .home-hero h2 {
+    font-size: 1.4rem;
+  }
+
+  .home-hero p {
+    font-size: 0.9rem;
+  }
+
+  .listing-card {
+    width: 90%;
+  }
+
+  .listing-img {
+    height: 10rem;
+  }
+
+  .card-body p {
+    font-size: 0.85rem;
+  }
 }

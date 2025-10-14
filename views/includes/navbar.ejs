@@ -1,22 +1,32 @@
-<nav class="navbar navbar-expand-sm bg-body-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
+    <!-- Brand -->
     <a class="navbar-brand d-flex align-items-center" href="/listings">
       <i class="fa-solid fa-compass-drafting" id="arrivo-logo"></i>
       <span id="arrivo">arrivo</span>
     </a>
-    <form class="d-flex offset-md-3" style="margin-left: 29%;" role="search">
+
+    <!-- Search Bar (visible on desktop only) -->
+    <form class="d-none d-md-flex offset-md-3" style="margin-left: 29%;" role="search" action="/listings" method="GET">
       <input id="searchInput" name="city" class="search-input form-control me-2" type="search" placeholder="Search Destination" aria-label="Search" value="<%= typeof city !== 'undefined' ? city : '' %>"/>
       <button class="search-button btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
     </form>
+
+    <!-- Toggle Button for Mobile -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars fs-4"></i>
+    </button>
+
+    <!-- Collapsible Menu -->
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav ms-auto">
-        <a id="host" class="nav-link" href="/listings/new">Become a host</a>
+      <div class="navbar-nav ms-auto text-center mt-2 mt-md-0">
+        <a id="host" class="nav-link px-3" href="/listings/new">Become a host</a>
         <% if(!currUser){ %>
-        <a class="nav-link auth" href="/signup">Sign up</a>
-        <a class="nav-link auth" href="/login">Log in</a>
+          <a class="nav-link px-3" href="/signup">Sign up</a>
+          <a class="nav-link px-3" href="/login">Log in</a>
         <% } %>
         <% if(currUser){ %>
-        <a class="nav-link auth" href="/logout">Log out</a>       
+          <a class="nav-link px-3" href="/logout">Log out</a>       
         <% } %>
       </div>
     </div>

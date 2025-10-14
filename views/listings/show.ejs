@@ -1,29 +1,42 @@
 
 <% layout("/layouts/boilerplate.ejs") -%>
 <body>
-    <link rel="stylesheet" href="/css/rating.css">
-    <h2 class="show-heading">See More about <%= listing.title %></h2>
-    <div class="show-main-card">
-        <div style="flex:1;">
-            <img src="<%= listing.image.url %>" class="show-img" alt="<%= listing.title %> shown in its environment, highlighting key features and surroundings.">
-        </div>
-        <div class="show-details" style="flex:1;">
-            <h5 class="card-title"><%= listing.title %></h5>
-            <p class="card-text"><i class="fa-solid fa-user"></i> Owner - <%= listing.owner.firstname + " " + listing.owner.lastname %></p>
-            <p class="card-text"><i>-<%= listing.description %></i></p>
-            <div class="show-list">
-                &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN"): 'N/A' %> | <%= listing.city %> | <%= listing.state %>
-            </div>
-            <% if(currUser && listing.owner._id.equals(currUser._id)){%>
-            <div class="show-btns">
-                <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
-                    <button class="btn btn-dark">Delete</button>
-                </form>
-                <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger">Edit</a>
-            </div>
-            <%}%>
-        </div>
+  <link rel="stylesheet" href="/css/rating.css">
+
+  <h2 class="show-heading text-center mb-4">
+    See More about <%= listing.title %>
+  </h2>
+
+  <div class="show-main-card d-flex flex-md-row flex-column align-items-center justify-content-center gap-4 px-3">
+    <!-- Image Section -->
+    <div class="flex-fill text-center">
+      <img 
+        src="<%= listing.image.url %>" 
+        class="show-img img-fluid rounded shadow-sm"
+        alt="<%= listing.title %> shown in its environment, highlighting key features and surroundings.">
     </div>
+
+    <!-- Details Section -->
+    <div class="show-details flex-fill mt-3 mt-md-0 text-md-start text-center">
+      <h5 class="card-title fw-bold"><%= listing.title %></h5>
+      <p class="card-text"><i class="fa-solid fa-user"></i> Owner - <%= listing.owner.firstname + " " + listing.owner.lastname %></p>
+      <p class="card-text"><i>-<%= listing.description %></i></p>
+      <div class="show-list mb-3">
+        &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN"): 'N/A' %> | 
+        <%= listing.city %> | <%= listing.state %>
+      </div>
+
+      <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+      <div class="show-btns d-flex justify-content-center justify-content-md-start gap-2">
+        <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE">
+          <button class="btn btn-dark">Delete</button>
+        </form>
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger">Edit</a>
+      </div>
+      <% } %>
+    </div>
+  </div>
+    <!--Reviews and Rating-->
     <div class="show-review-section">
         <h4 class="mb-3"><b>Ratings & Reviews</b></h4>
         <form id="review-form" action="/listings/<%= listing._id %>/reviews" method="POST" class="needs-validation" novalidate>
@@ -65,17 +78,17 @@
                 </div>
             <% } %>
         </div>
-                <!-- Map Section -->
-                <% if (listing.location && listing.location.lat && listing.location.lng) { %>
-                    <div class="mb-4">
-                        <h5>Where You'll Be</h5>
-                        <div id="map" data-lat="<%= listing.location.lat %>" data-lng="<%= listing.location.lng %>" style="height: 350px; border-radius: 12px; margin-bottom: 1.5rem;"></div>
-                    </div>
-                <% } else { %>
-                    <div class="mb-4">
-                        <h4>Location Map</h4>
-                        <div style="height: 50px; color: #d1495b;">Location not available for this listing.</div>
-                    </div>
-                <% } %>
+        <!-- Map Section -->
+        <% if (listing.location && listing.location.lat && listing.location.lng) { %>
+            <div class="mb-4">
+                <h5>Where You'll Be</h5>
+                <div id="map" data-lat="<%= listing.location.lat %>" data-lng="<%= listing.location.lng %>" style="height: 350px; border-radius: 12px; margin-bottom: 1.5rem;"></div>
+            </div>
+        <% } else { %>
+            <div class="mb-4">
+                <h4>Location Map</h4>
+                <div style="height: 50px; color: #d1495b;">Location not available for this listing.</div>
+            </div>
+        <% } %>
     </div>
 </body>
